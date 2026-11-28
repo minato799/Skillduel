@@ -17,9 +17,8 @@ jobs:
         run: |
           docker run --rm \
             -v ${{ github.workspace }}:/home/user/hostcwd \
-            -v $HOME/.buildozer:/home/user/.buildozer \
             kivy/buildozer:latest \
-            android debug
+            -v android debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
