@@ -679,4 +679,24 @@ class GameApp(App):
 
 
 if __name__ == "__main__":
-    GameApp().run()
+    import traceback
+    try:
+        GameApp().run()
+    except Exception:
+        # 捕获错误信息
+        err_msg = traceback.format_exc()
+        
+        # 1. 尝试写入手机公共的 Download 目录（最容易找）
+        try:
+            with open("/sdcard/Download/skillduel_error.txt", "w", encoding="utf-8") as f:
+                f.write(err_msg)
+        except:
+            pass
+            
+        # 2. 尝试写入 App 的私有目录（作为备用）
+        try:
+            from kivy.app import App
+            with open(os.path.join(App.get_running_app().user_data_dir, "error.txt"), "w", encoding="utf-8") as f:
+                f.write(err_msg)
+        except:
+            pass
